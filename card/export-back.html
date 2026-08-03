@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Mohanad Alziyadi — Business Card</title>
+<link rel="preconnect" href="https://api.fontshare.com" />
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" />
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg-2: #0c0c14;
+    --text: #ffffff;
+    --muted: #a0a5b1;
+    --faint: #6b7180;
+    --accent: #22d3ee;
+    --accent-2: #14b8a6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @page { size: 85mm 55mm; margin: 0; }
+
+  html, body { background: #17171d; }
+  body {
+    font-family: "Satoshi", sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .face {
+    position: relative;
+    width: 85mm;
+    height: 55mm;
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+    page-break-after: always;
+  }
+  .face:last-child { page-break-after: auto; }
+
+  /* ambient: grid + glows + grain, matching the site */
+  .face::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.03) 0.2mm, transparent 0.2mm),
+      linear-gradient(to bottom, rgba(255,255,255,0.03) 0.2mm, transparent 0.2mm);
+    background-size: 6mm 6mm;
+    -webkit-mask-image: radial-gradient(ellipse 110% 80% at 70% 0%, #000 30%, transparent 100%);
+    mask-image: radial-gradient(ellipse 110% 80% at 70% 0%, #000 30%, transparent 100%);
+  }
+  .face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(42mm 26mm at 88% -6%, rgba(34,211,238,0.16), transparent 65%),
+      radial-gradient(36mm 22mm at -4% 108%, rgba(20,184,166,0.12), transparent 60%);
+  }
+  .keyline {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1mm;
+    background: linear-gradient(180deg, #22d3ee 0%, #14b8a6 100%);
+  }
+
+  .content { position: relative; z-index: 2; height: 100%; }
+
+  /* ---------- FRONT ---------- */
+  .front .content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6mm 6.5mm 6mm 8mm;
+    gap: 5mm;
+  }
+  .who { min-width: 0; }
+  .name {
+    font-family: "Clash Display", sans-serif;
+    font-weight: 600;
+    font-size: 17.5pt;
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+  }
+  .name .grad {
+    background: linear-gradient(100deg, #22d3ee 10%, #14b8a6 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .role {
+    margin-top: 2.2mm;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 5.6pt;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .rule {
+    margin: 3mm 0 3mm;
+    height: 0.25mm;
+    width: 22mm;
+    background: linear-gradient(90deg, rgba(34,211,238,0.7), transparent);
+  }
+  .contact { display: grid; gap: 1.8mm; }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 2.2mm;
+    font-size: 6.8pt;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .row svg { width: 2.9mm; height: 2.9mm; flex: none; stroke: var(--accent); }
+
+  .qr-side {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.8mm;
+  }
+  .qr-tile {
+    width: 24.5mm;
+    height: 24.5mm;
+    background: #ffffff;
+    border-radius: 2.2mm;
+    padding: 2.1mm;
+    box-shadow:
+      0 0 0 0.3mm rgba(34,211,238,0.55),
+      0 0 5mm rgba(34,211,238,0.28);
+  }
+  .qr-tile svg { width: 100%; height: 100%; display: block; }
+  .qr-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 4.6pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .qr-label b { color: var(--accent); font-weight: 500; }
+
+  /* ---------- BACK ---------- */
+  .back .content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 5mm 8mm;
+    gap: 3.2mm;
+  }
+  .avatar {
+    width: 17mm;
+    height: 17mm;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 0.45mm solid rgba(34,211,238,0.85);
+    box-shadow: 0 0 4.5mm rgba(34,211,238,0.35);
+  }
+  .phrase {
+    font-family: "Clash Display", sans-serif;
+    font-weight: 600;
+    font-size: 12.5pt;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    max-width: 62mm;
+  }
+  .phrase .grad {
+    background: linear-gradient(100deg, #22d3ee 10%, #14b8a6 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .site {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 5.4pt;
+    letter-spacing: 0.14em;
+    color: var(--faint);
+  }
+</style>
+</head>
+<body>
+
+<!-- FRONT -->
+<style>body{margin:0;background:transparent;zoom:4}.face{page-break-after:auto!important}</style></head><body><div class="face back">
+  <div class="glow"></div>
+  <div class="content">
+    <img class="avatar" src="photo.jpg" alt="Mohanad Alziyadi" />
+    <div class="phrase">Let&rsquo;s build something<br /><span class="grad">intelligent</span> together.</div>
+    <div class="site">mohanad-alziyadi.vercel.app</div>
+  </div>
+</div>
+
+</body></html>

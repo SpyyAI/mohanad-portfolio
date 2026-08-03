@@ -6,10 +6,12 @@ export const profile = {
   name: "Mohanad Naif Alziyadi",
   firstName: "Mohanad",
   title: "AI Engineer",
-  location: "Dammam, Saudi Arabia",
+  location: "Khobar · Riyadh, Saudi Arabia",
   email: "mohanad.alzyadii@gmail.com",
   github: "https://github.com/SpyyAI",
   githubHandle: "SpyyAI",
+  linkedin: "https://www.linkedin.com/in/mohanadalzyadi",
+  linkedinHandle: "mohanadalzyadi",
   tagline:
     "I build computer-vision, deep-learning, and real-time ML systems — from multi-sensor fusion and drone threat detection to clinical AI and multimodal platforms.",
   summary:

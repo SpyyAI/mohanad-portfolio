@@ -1,5 +1,6 @@
 import { Mail, MapPin, ArrowUpRight } from "lucide-react";
 import GithubIcon from "./GithubIcon";
+import LinkedinIcon from "./LinkedinIcon";
 import Magnetic from "./Magnetic";
 import Reveal from "./Reveal";
 import { profile } from "@/data/content";
@@ -23,7 +24,7 @@ export default function Footer() {
             fastest way to reach me is email.
           </p>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <Magnetic strength={5} className="block">
               <a
                 href={`mailto:${profile.email}`}
@@ -55,6 +56,27 @@ export default function Footer() {
                   <span>
                     <span className="block text-xs text-faint">GitHub</span>
                     <span className="text-sm text-text">@{profile.githubHandle}</span>
+                  </span>
+                </span>
+                <ArrowUpRight
+                  size={18}
+                  className="text-faint transition-colors group-hover:text-accent"
+                />
+              </a>
+            </Magnetic>
+
+            <Magnetic strength={5} className="block">
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="card group flex items-center justify-between p-5"
+              >
+                <span className="flex items-center gap-3">
+                  <span className="text-accent"><LinkedinIcon size={20} /></span>
+                  <span>
+                    <span className="block text-xs text-faint">LinkedIn</span>
+                    <span className="text-sm text-text">@{profile.linkedinHandle}</span>
                   </span>
                 </span>
                 <ArrowUpRight

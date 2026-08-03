@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import GithubIcon from "./GithubIcon";
+import LinkedinIcon from "./LinkedinIcon";
 import { navLinks, profile } from "@/data/content";
 
 export default function Navbar() {
@@ -51,6 +52,15 @@ export default function Navbar() {
           >
             <GithubIcon size={18} />
           </a>
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            className="-ml-3 text-muted transition-colors hover:text-accent"
+          >
+            <LinkedinIcon size={17} />
+          </a>
         </div>
 
         <button
@@ -83,6 +93,15 @@ export default function Navbar() {
               className="flex items-center gap-2 py-2.5 text-sm text-muted transition-colors hover:text-accent"
             >
               <GithubIcon size={16} /> GitHub
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 py-2.5 text-sm text-muted transition-colors hover:text-accent"
+            >
+              <LinkedinIcon size={16} /> LinkedIn
             </a>
           </div>
         </div>

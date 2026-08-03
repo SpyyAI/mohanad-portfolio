@@ -3,6 +3,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Mail, MapPin } from "lucide-react";
 import GithubIcon from "./GithubIcon";
+import LinkedinIcon from "./LinkedinIcon";
 import Magnetic from "./Magnetic";
 import RoleRotator from "./RoleRotator";
 import { profile, roles, stats } from "@/data/content";
@@ -106,6 +107,16 @@ export default function Hero() {
               className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-text transition-colors hover:border-accent/50 hover:text-accent"
             >
               <GithubIcon size={16} /> GitHub
+            </a>
+          </Magnetic>
+          <Magnetic>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-text transition-colors hover:border-accent/50 hover:text-accent"
+            >
+              <LinkedinIcon size={16} /> LinkedIn
             </a>
           </Magnetic>
         </motion.div>
